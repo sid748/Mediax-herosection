@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediaX Header</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+
+  <style>
+
+      #preloader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-direction: column;
+  }
+
+  /* Animated gradient sweeps */
+  .preloader-bg {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      rgba(255,255,255,0.05) 0%,
+      rgba(255,255,255,0.15) 50%,
+      rgba(255,255,255,0.05) 100%
+    );
+    z-index: 1;
+  }
+
+  /* Content */
+  .preloader-content {
+    color: #fff;
+    text-align: center;
+    z-index: 2;
+  }
+
+  .preloader-text {
+    font-size: 64px;
+    font-weight: 700;
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .preloader-text span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .preloader-subtext {
+    margin-top: 10px;
+    font-size: 24px;
+    font-weight: 500;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+    /* ===== Header ===== */
+    .header {
+      width: 100%;
+      padding: 15px 30px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .logo img {
+      max-height: 50px;
+      width: auto;
+    }
+
+    /* Desktop Nav */
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 30px;
+    }
+
+    .desktop-nav ul {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .desktop-nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .desktop-nav ul li a:hover {
+      color: #ff3b3b;
+    }
+
+    .contact-btn {
+      background: #000;
+      color: #fff;
+      padding: 10px 20px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* ===== Animated Hamburger ===== */
+    #nav-icon3 {
+      width: 30px;
+      height: 25px;
+      position: relative;
+      margin: 0;
+      transform: rotate(0deg);
+      transition: 0.5s ease-in-out;
+      cursor: pointer;
+      display: none;
+      /* hidden on desktop */
+      z-index: 1003;
+    }
+
+    .header .logo {
+      position: relative;
+      z-index: 1002;
+    }
+
+    #nav-icon3 span {
+      display: block;
+      position: absolute;
+      height: 3px;
+      width: 100%;
+      background: #000;
+      border-radius: 3px;
+      opacity: 1;
+      left: 0;
+      transition: 0.25s ease-in-out;
+    }
+
+    #nav-icon3 span:nth-child(1) {
+      top: 0px;
+    }
+
+    #nav-icon3 span:nth-child(2),
+    #nav-icon3 span:nth-child(3) {
+      top: 10px;
+    }
+
+    #nav-icon3 span:nth-child(4) {
+      top: 20px;
+    }
+
+    #nav-icon3.open span:nth-child(1) {
+      top: 10px;
+      width: 0%;
+      left: 50%;
+    }
+
+    #nav-icon3.open span:nth-child(2) {
+      transform: rotate(45deg);
+    }
+
+    #nav-icon3.open span:nth-child(3) {
+      transform: rotate(-45deg);
+    }
+
+    #nav-icon3.open span:nth-child(4) {
+      top: 10px;
+      width: 0%;
+      left: 50%;
+    }
+
+    /* ===== Mobile Fullscreen Menu ===== */
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      background: #e7e7e7;
+      color: #000;
+      transform: translateX(100%);
+      transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1000;
+    }
+
+    .mobile-menu.active {
+      transform: translateX(0);
+    }
+
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+    }
+
+    .mobile-nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .mobile-nav ul li {
+      opacity: 0;
+      transform: translateY(30px);
+      margin: 15px 20px;
+      text-align: left;
+      position: relative;
+    }
+
+    .mobile-nav ul li :before {
+      border-bottom: 1px solid #000;
+      bottom: 0;
+      content: "";
+      display: block;
+      position: absolute;
+      width: 100%;
+    }
+
+    .mobile-nav .connect-btn:before {
+      border-bottom: none;
+    }
+
+    .mobile-nav ul li a {
+      color: #000000;
+      font-size: 2rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .mobile-nav ul li a:hover {
+      color: #e12726;
+    }
+
+    .mobile-nav .connect-btn {
+      background: #000000;
+      color: #ffffff;
+      padding: 12px 24px;
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    /*===============================================hero section css here=======================================  */
+    /* Hero Section */
+    /* ================= Hero Section ================= */
+    .hero {
+      padding: 60px 80px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .hero-content h1 {
+      font-size: 90px;
+      font-weight: 700;
+      line-height: 1.1;
+      z-index: 999;
+    }
+
+    .hero-content-second h1 {
+      font-size: 65px;
+      font-weight: 700;
+      line-height: 1.1;
+      z-index: 999;
+    }
+
+    .hero-content-second a {
+      display: inline-block;
+      margin-top: 15px;
+      color: #000;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .hero-content-second p {
+      font-size: 18px;
+      line-height: 1.5;
+      color: #090909;
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-style: SemiBold;
+      line-height: 1.3;
+    }
+
+    /* ================= Slider ================= */
+    .hero-slider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-direction: column;
+      /* arrows neeche lane ke liye */
+      gap: 20px;
+    }
+
+    .slider-container {
+      position: relative;
+      width: 700px;
+      height: 550px;
+    }
+
+    .slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slides img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+      transform: rotate(-6deg);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      z-index: 1;
+    }
+
+    /* Active (front) */
+    .slides img.active {
+      opacity: 1;
+      transform: rotate(0deg) scale(1);
+      z-index: 3;
+    }
+
+    /* Next (right side) */
+    .slides img.next {
+      transform: rotate(20deg) translateY(0px) scale(0.9);
+      z-index: 2;
+    }
+
+    /* Prev (left side) */
+    .slides img.prev {
+      transform: rotate(-12deg) translateX(-40px) scale(0.9);
+      z-index: 2;
+    }
+
+    /* Arrows below slider */
+    .slider-arrows {
+    display: flex;
+    position: absolute;
+    top: 80%;
+    right: -70px;
+    transform: translateY(-50%);
+    flex-direction: row !important; 
+    gap: 20px !important;
+  }
+
+  .arrow{
+    cursor: pointer;
+  }
+
+  .arrow img {
+    width: 52px;
+    height: 52px;
+  }
+
+    /* ================= Responsive ================= */
+    
+    /* Large devices (≤1024px) */
+    @media(max-width:1024px) {
+      .slider-container {
+        width: 600px;
+        height: 450px;
+      }
+
+      .slides img {
+        height: 100%;
+      }
+
+      .slider-arrows {
+        position: static;
+        margin-top: 20px;
+      }
+
+      .slides img.active {
+        opacity: 1;
+        transform: rotate(0deg) scale(0.9);
+        z-index: 3;
+      }
+
+      .slides img.next {
+        transform: rotate(15deg) translateY(0px) scale(0.8);
+        z-index: 2;
+      }
+
+      .slides img.prev {
+        transform: rotate(-10deg) translateX(-30px) scale(0.8);
+        z-index: 2;
+      }
+
+      .hero-content-second h1 {
+        font-size: 50px;
+      }
+
+
+    }
+
+    /* Mobile + Tablet (0–991px) */
+    @media (max-width: 991px) {
+      .hero {
+        padding: 30px 20px;
+        text-align: center;
+      }
+
+      .hero-content h1,
+      .hero-content-second h1,
+      .hero-heading-mobile h1 {
+        font-size: 32px;
+        line-height: 1.2;
+        display: inline-block;
+        white-space: normal;
+        /* wrapping allow */
+      }
+
+      .hero-content-second .row {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-content-second p,
+      .hero-mobile-text p {
+        margin-top: 15px;
+        font-size: 26px;
+      }
+
+      .hero-content-second a,
+      .hero-mobile-text a {
+        margin-top: 10px;
+        color: black;
+        font-size: 20px;
+      }
+
+      .slider-container {
+        width: 80%;
+        height: 380px;
+        margin-top: 20px;
+      }
+
+      .slider-arrows {
+        position: static;
+        margin-top: 20px;
+      }
+
+      .arrow img {
+        width: 46px;
+        height: 46px;
+      }
+
+      /* Hide desktop nav, show mobile */
+      .desktop-nav {
+        display: none;
+      }
+
+      #nav-icon3 {
+        display: block;
+      }
+    }
+
+    /* Small devices (≤576px) */
+    @media (max-width: 576px) {
+      .hero {
+        padding: 30px 20px;
+        text-align: left;
+      }
+
+      br {
+        display: none;
+      }
+
+      .hero-content h1,
+      .hero-content-second h1,
+      .hero-heading-mobile h1 {
+        font-size: 26px;
+        font-weight: 600;
+      }
+
+      .hero-content-second h1 {
+        font-size: 24px;
+      }
+
+      .desktop-nav ul {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .desktop-nav ul li a {
+        font-size: 14px;
+      }
+
+      .contact-btn {
+        padding: 8px 15px;
+        font-size: 14px;
+      }
+
+      .mobile-nav ul li a {
+        font-size: 1.5rem;
+      }
+
+      .mobile-nav .connect-btn {
+        font-size: 1rem;
+        padding: 10px 20px;
+      }
+
+      .hero-heading-mobile h1 {
+        font-size: 26px;
+        font-weight: 600;
+      }
+
+      .slider-arrows {
+        position: static;
+        margin-top: 20px;
+      }
+
+      .slider-container {
+        width: 100%;
+        height: 280px;
+      }
+
+      .slides img.active {
+        opacity: 1;
+        transform: rotate(0deg) scale(0.9);
+        z-index: 3;
+      }
+
+      .slides img.next {
+        transform: rotate(15deg) translateY(0px) scale(0.8);
+        z-index: 2;
+      }
+
+      .slides img.prev {
+        transform: rotate(-10deg) translateX(-30px) scale(0.8);
+        z-index: 2;
+      }
+
+      .hero-mobile-text a {
+        color: black;
+      }
+
+      .arrow img {
+        width: 40px;
+        height: 40px;
+      }
+    }
+
+    /* Extra small devices (≤400px) */
+    @media (max-width: 400px) {
+
+      .hero-content h1,
+      .hero-content-second h1,
+      .hero-heading-mobile h1 {
+        font-size: 22px;
+      }
+
+      .mobile-nav ul li a {
+        font-size: 2rem;
+      }
+
+      .mobile-nav .connect-btn {
+        font-size: 0.9rem;
+        padding: 8px 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Preloader -->
+<div id="preloader">
+  <div class="preloader-bg"></div>
+  <div class="preloader-content">
+    <h1 class="preloader-text">
+      <span>M</span><span>e</span><span>d</span><span>i</span><span>a</span><span>X</span>
+    </h1>
+    <p class="preloader-subtext">Creative Growth Agency</p>
+  </div>
+</div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container-fluid">
+      <div class="row align-items-center">
+        <!-- Logo -->
+        <div class="col-6 col-lg-3">
+          <a class="logo" href="#">
+            <video autoplay muted loop playsinline style="height: 60px; width: 170px;">
+              <source src="Images/logo.webm" type="video/webm" />
+              Your browser does not support the video tag.
+            </video>
+          </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <div class="col-lg-9 d-none d-lg-flex justify-content-end">
+          <nav class="desktop-nav">
+            <ul>
+              <li><a href="/index">Home</a></li>
+              <li><a href="/about-us">About Us</a></li>
+              <li><a href="/solutions">Solutions</a></li>
+              <li><a href="/project">Projects</a></li>
+              <li><a href="/newsroom">Newsroom</a></li>
+              <li><a href="/careers">Careers</a></li>
+            </ul>
+            <a href="/connect" class="contact-btn">Contact Us</a>
+          </nav>
+        </div>
+
+        <!-- Hamburger -->
+        <div class="col-6 d-lg-none d-flex justify-content-end">
+          <div id="nav-icon3">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <nav class="mobile-nav">
+      <ul>
+        <li><a href="/index">Home</a></li>
+        <li><a href="/about-us">About Us</a></li>
+        <li><a href="/solutions">Solutions</a></li>
+        <li><a href="/project">Projects</a></li>
+        <li><a href="/newsroom">Newsroom</a></li>
+        <li><a href="/careers">Careers</a></li>
+        <li><a href="/connect" class="connect-btn">Contact Us</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <!--================================== hero section starts here=========================================== -->
+  <!-- Hero Section -->
+  <section class="hero">
+    <!-- Heading Top (Mobile + Tablet) -->
+    <div class="hero-heading-mobile d-block d-lg-none text-left">
+      <h1>INTEGRATED COMMUNICATIONS AGENCY</h1>
+    </div>
+
+    <!-- Desktop Heading (INTEGRATED) -->
+    <div class="hero-content d-none d-lg-block">
+      <h1>INTEGRATED</h1>
+    </div>
+
+    <!-- Slider -->
+    <div class="hero-slider">
+      <div class="slider-container">
+        <div class="slides">
+          <img src="Images/Steamos.png" alt="Slide 1" class="active" />
+          <img src="Images/Silvano.png" alt="Slide 2" />
+          <img src="Images/Granotone.jpg" alt="Slide 3" />
+        </div>
+      </div>
+
+      <!-- Arrows -->
+      <div class="slider-arrows">
+        <div class="arrow left">
+          <img src="Images/arrow-left.png" alt="Prev" />
+        </div>
+        <div class="arrow right">
+          <img src="Images/arrow-right.png" alt="Next" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Desktop Text + Right Heading -->
+    <div class="container-fluid hero-content-second d-none d-lg-block">
+      <div class="row">
+        <!-- Text Paragraph Column -->
+        <div class="col-6">
+          <p>
+            From social growth to impactful campaigns,<br />
+            our strategies are tailored to your brand and<br />
+            goals, driven by data.
+          </p>
+          <a href="#">Contact Us</a>
+        </div>
+
+        <!-- Heading Column -->
+        <div class="col-6 text-end position-relative z-2">
+          <h1>COMMUNICATIONS AGENCY</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile + Tablet Text -->
+    <div class="hero-mobile-text d-block d-lg-none text-center">
+      <p>
+        From social growth to impactful campaigns,<br />
+        our strategies are tailored to your brand and<br />
+        goals, driven by data.
+      </p>
+      <a href="#">Contact Us</a>
+    </div>
+  </section>
+
+
+
+
+
+  <script>
+    // ===== SLIDER LOGIC =====
+    const slides = document.querySelectorAll(".slides img");
+    const prevBtn = document.querySelector("#prev");
+    const nextBtn = document.querySelector("#next");
+    let index = 0;
+    let autoPlay;
+
+    function showSlide(i) {
+      slides.forEach((img, idx) => {
+        img.classList.remove("active", "next", "prev");
+
+        if (idx === i) {
+          img.classList.add("active"); // top/front
+        } else if (idx === (i + 1) % slides.length) {
+          img.classList.add("next"); // right side
+        } else if (idx === (i - 1 + slides.length) % slides.length) {
+          img.classList.add("prev"); // left side
+        }
+      });
+    }
+
+    function nextSlide() {
+      index = (index + 1) % slides.length;
+      showSlide(index);
+    }
+
+    function prevSlide() {
+      index = (index - 1 + slides.length) % slides.length;
+      showSlide(index);
+    }
+
+    if (nextBtn && prevBtn) {
+      nextBtn.addEventListener("click", () => {
+        nextSlide();
+        resetAutoPlay();
+      });
+      prevBtn.addEventListener("click", () => {
+        prevSlide();
+        resetAutoPlay();
+      });
+    }
+
+    function startAutoPlay() {
+      autoPlay = setInterval(nextSlide, 2000);
+    }
+    function resetAutoPlay() {
+      clearInterval(autoPlay);
+      startAutoPlay();
+    }
+
+    const sliderContainer = document.querySelector(".slider-container");
+    if (sliderContainer) {
+      sliderContainer.addEventListener("mouseenter", () => clearInterval(autoPlay));
+      sliderContainer.addEventListener("mouseleave", startAutoPlay);
+    }
+    startAutoPlay();
+
+  </script>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $("#nav-icon3").click(function () {
+        $(this).toggleClass("open");
+        $("#mobileMenu").toggleClass("active");
+
+        // Animate menu items
+        const menuItems = document.querySelectorAll(".mobile-nav ul li");
+        if ($(this).hasClass("open")) {
+          menuItems.forEach((item, index) => {
+            item.style.animation = `fadeUp 0.6s ease forwards ${0.2 + index * 0.1}s`;
+          });
+        } else {
+          menuItems.forEach((item) => {
+            item.style.animation = "none";
+          });
+        }
+      });
+    });
+
+    // Keyframes
+    const style = document.createElement("style");
+    style.innerHTML = `
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }`;
+    document.head.appendChild(style);
+  </script>
+
+
+<script>
+  window.addEventListener("load", () => {
+    const preloader = document.getElementById("preloader");
+    const letters = document.querySelectorAll(".preloader-text span");
+    const subtext = document.querySelector(".preloader-subtext");
+    const bg = document.querySelector(".preloader-bg");
+
+    // 1. Animate letters
+    gsap.to(letters, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      stagger: 0.05,
+      ease: "power3.out"
+    });
+
+    // 2. Animate subtext after letters
+    gsap.to(subtext, {
+      opacity: 1,
+      y: 0,
+      duration: 0.8,
+      delay: 0.8,
+      ease: "power3.out"
+    });
+
+    // 3. Gradient sweep animation
+    gsap.to(bg, {
+      x: "200%",
+      duration: 1.2,
+      repeat: 2,
+      delay: 0.3,
+      ease: "power2.inOut"
+    });
+
+    // 4. Slide preloader up after animation
+    gsap.to(preloader, {
+      y: "-100%",
+      duration: 1,
+      delay: 2.5,
+      ease: "power2.inOut",
+      onComplete: () => {
+        preloader.style.display = "none";
+      }
+    });
+  });
+</script>
+  <!-- GSAP -->
+  <!-- Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+
+</body>
+
+</html>
